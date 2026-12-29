@@ -1,0 +1,29 @@
+### Test OpenRTB BidRequest parsing
+POST http://localhost:8080/ortb/bid/test-hash/request
+Content-Type: application/json
+
+{
+  "id": "auction-1",
+  "at": 2,
+  "tmax": 100,
+  "cur": ["USD"],
+  "imp": [
+    {
+      "id": "imp-1",
+      "banner": {
+        "w": 300,
+        "h": 250
+      },
+      "bidfloor": 0.5,
+      "bidfloorcur": "USD"
+    }
+  ],
+  "site": {
+    "id": "site-1",
+    "domain": "example.com"
+  },
+  "device": {
+    "devicetype": 2,
+    "os": "macOS"
+  }
+}
