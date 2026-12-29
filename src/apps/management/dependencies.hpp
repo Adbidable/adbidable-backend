@@ -1,9 +1,16 @@
 #pragma once
 
-#include "handlers/UsersHandler.hpp"
+#include "core/http/http_handler.hpp"
 
 namespace adbidable::apps::management {
 
-[[nodiscard]] UsersHandler make_users_handler();
+namespace http = adbidable::core::http;
+
+struct Handlers {
+  http::Callback health_handler;
+  http::Callback users_handler;
+};
+
+[[nodiscard]] Handlers make_handlers();
 
 } // namespace adbidable::apps::management

@@ -1,7 +1,6 @@
 #include <iostream>
 
 #include "core/helpers/env.hpp"
-#include "dependencies.hpp"
 #include "routing.hpp"
 
 using namespace adbidable::apps;
@@ -14,9 +13,8 @@ int main() {
     return -1;
   }
 
-  auto bid_request = bidder::make_bid_request_handler();
   uWS::App app;
-  bidder::register_routes(app, bid_request);
+  bidder::register_routes(app);
 
   bool listening = false;
   app.listen(*port,

@@ -1,22 +1,20 @@
 #include <string>
+#include <utility>
+#include <vector>
 
 #include "UsersHandler.hpp"
 #include "core/helpers/json.hpp"
 
 namespace adbidable::apps::management {
+namespace {
 
 namespace json = adbidable::core::helpers::json;
 
-void UsersHandler::handle(uWS::HttpResponse<false>* response,
-                          uWS::HttpRequest*) {
-  respond(response);
-}
-
-std::string UsersHandler::list_json() const {
+std::string serialize_users(const std::vector<core::structs::User>& users) {
   json::Value result;
-  auto& users = result.emplace_array();
-  for (const auto& user : service_.list()) {
-    users.push_back({
+  auto& array = result.emplace_array();
+  for (const auto& user : users) {
+    array.push_back({
       {"id", user.id},
       {"email", user.email},
       {"first_name", user.first_name},
@@ -27,6 +25,20 @@ std::string UsersHandler::list_json() const {
     });
   }
   return json::serialize(result);
+}
+
+} // namespace
+
+UsersHandler::UsersHandler(services::UsersService service)
+    : service_(std::move(service)) {}
+
+void UsersHandler::handle(http::Response* response, http::Request*) const {
+  const auto body = serialize_users(service_.list());
+  // clang-format off
+  response
+    ->writeHeader("Content-Type", "application/json")
+    ->end(body);
+  // clang-format on
 }
 
 } // namespace adbidable::apps::management

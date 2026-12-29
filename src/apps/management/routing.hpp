@@ -1,20 +1,12 @@
 #pragma once
 
-#include <functional>
-
-#include <App.h>
-
-#include "handlers/HealthHandler.hpp"
-#include "handlers/UsersHandler.hpp"
+#include "core/http/router.hpp"
 
 namespace adbidable::apps::management {
 
-template <typename Router>
-void register_routes(Router& app, UsersHandler& users) {
-  app.get("/health", HealthHandler::handle);
-  app.get("/api/v1/users", std::bind_front(&UsersHandler::handle, &users));
-}
+namespace http = adbidable::core::http;
 
-extern template void register_routes(uWS::App& app, UsersHandler& users);
+void register_routes(http::Router& router);
+void register_routes(uWS::App& app);
 
 } // namespace adbidable::apps::management

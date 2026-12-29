@@ -8,16 +8,7 @@ namespace http = adbidable::core::http;
 
 class HealthHandler {
 public:
-  /// Report application availability with an HTTP 200 JSON response.
-  static http::HttpHandler handle;
-
-  static void respond(auto* response) {
-    // clang-format off
-    response
-      ->writeHeader("Content-Type", "application/json")
-      ->end(R"({"status":"ok"})");
-    // clang-format on
-  }
+  void handle(http::Response* response, http::Request* request) const;
 };
 
 } // namespace adbidable::apps::bidder

@@ -1,26 +1,30 @@
-#include <gmock/gmock.h>
+#include <string>
 
-#include "apps/bidder/dependencies.hpp"
+#include <gtest/gtest.h>
+
 #include "core/helpers/json.hpp"
-#include "mocks/http/MockRequest.hpp"
-#include "mocks/http/MockResponse.hpp"
+#include "support/HttpClient.hpp"
+#include "support/ServerProcess.hpp"
 
-namespace adbidable::apps::bidder {
+namespace adbidable::tests {
 
 namespace json = adbidable::core::helpers::json;
 
-TEST(BidderDependenciesTest, HandlerProcessesDataAfterStartup) {
-  const auto handler = make_bid_request_handler();
-  tests::mocks::MockRequest request;
-  tests::mocks::MockResponse response;
-  EXPECT_CALL(request, getParameter("hash")).WillOnce(testing::Return("abc"));
-  handler.receive(&response, &request);
-  ASSERT_TRUE(response.data);
-  response.data(R"({"id":"one","imp":[{"id":"slot"}]})", true);
-  EXPECT_EQ(response.status, "200 OK");
-  const auto result = json::parse(response.body).value();
+TEST(BidderDependenciesTest, ProcessesChunkedDataAfterARejectedRequest) {
+  const auto port = available_port();
+  ServerProcess server(APP_EXECUTABLE, std::to_string(port));
+  const HttpClient client(port);
+  ASSERT_NO_FATAL_FAILURE(client.check_health(server));
+
+  const auto rejected = client.post("/ortb/bid/invalid/request", "{}");
+  ASSERT_EQ(rejected.result_int(), 400);
+
+  const auto response = client.post(
+    "/ortb/bid/abc/request", R"({"id":"one","imp":[{"id":"slot"}]})", true);
+  ASSERT_EQ(response.result_int(), 200);
+  const auto result = json::parse(response.body()).value();
   EXPECT_EQ(result.at("hash"), "abc");
   EXPECT_EQ(result.at("body").at("id"), "one");
 }
 
-} // namespace adbidable::apps::bidder
+} // namespace adbidable::tests

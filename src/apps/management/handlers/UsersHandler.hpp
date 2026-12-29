@@ -1,8 +1,5 @@
 #pragma once
 
-#include <string>
-#include <utility>
-
 #include "core/http/http_handler.hpp"
 #include "core/services/UsersService.hpp"
 
@@ -13,23 +10,11 @@ namespace services = adbidable::core::services;
 
 class UsersHandler {
 public:
-  explicit UsersHandler(services::UsersService service)
-      : service_(std::move(service)) {}
+  explicit UsersHandler(services::UsersService service);
 
-  http::HttpHandler handle;
-
-  void respond(auto* response) const {
-    const auto body = list_json();
-    // clang-format off
-    response
-      ->writeHeader("Content-Type", "application/json")
-      ->end(body);
-    // clang-format on
-  }
+  void handle(http::Response* response, http::Request* request) const;
 
 private:
-  [[nodiscard]] std::string list_json() const;
-
   services::UsersService service_;
 };
 

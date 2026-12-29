@@ -2,9 +2,8 @@
 add_library(adbidable_bidder_routes STATIC
     src/apps/bidder/dependencies.cpp
     src/apps/bidder/routing.cpp
-    src/apps/bidder/handlers/BidHandler.cpp
-    src/apps/bidder/handlers/BidRequestHandler.cpp
     src/apps/bidder/handlers/HealthHandler.cpp
+    src/apps/bidder/handlers/BidRequestHandler.cpp
 )
 target_link_libraries(adbidable_bidder_routes
     PUBLIC adbidable::core::http adbidable::core::bid_requests

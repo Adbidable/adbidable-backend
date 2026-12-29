@@ -5,7 +5,10 @@
 - Follow the practices described in Robert C. Martin's *Clean Code*.
 - Use meaningful names, small focused functions, clear responsibilities, and simple interfaces.
 - Avoid unnecessary complexity, duplication, and speculative abstractions. Prefer readable, self-explanatory code.
+- Keep declarations in `.hpp` files and implementations in `.cpp` files. Keep template definitions in headers when callers need them for instantiation. Define routes in `routing.cpp`, configure DI in `dependencies.cpp`, and implement each handler in its matching `.cpp` file.
 - Keep services in `src/core/services/` under `adbidable::core::services` and repositories in `src/core/repositories/` under `adbidable::core::repositories`. Configure dependency injection in each application.
+- Give each distinct HTTP action its own handler class. Register one DI-created `BidRequestHandler` callback for all five bidder POST routes.
+- Each handler has a single non-static `handle(response, request)` method. Create every handler through the application's DI injector and inject all dependencies through the constructor. Use the default constructor when there are no dependencies.
 - Order C/C++ includes by group: standard-library headers first, third-party package headers second, and project-local headers last. Separate the groups with blank lines and keep the ordering consistent within each group.
 - Format C++ JSON object initializers across multiple lines, even for single-field objects. Put each key-value pair on its own line, include a trailing comma after the last pair, and place the closing brace on a separate line.
 

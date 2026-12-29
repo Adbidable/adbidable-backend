@@ -2,9 +2,7 @@
 
 namespace adbidable::core::http {
 
-static_assert(requires(uWS::App& app, HttpHandler& handler) {
-  app.get("/", handler);
-  app.post("/", handler);
-});
+Request::~Request() = default;
+Response::~Response() = default;
 
 } // namespace adbidable::core::http

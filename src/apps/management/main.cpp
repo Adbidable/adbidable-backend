@@ -3,7 +3,6 @@
 #include <App.h>
 
 #include "core/helpers/env.hpp"
-#include "dependencies.hpp"
 #include "routing.hpp"
 
 using namespace adbidable::apps;
@@ -16,9 +15,8 @@ int main() {
     return -1;
   }
 
-  auto users = management::make_users_handler();
   uWS::App app;
-  management::register_routes(app, users);
+  management::register_routes(app);
 
   bool listening = false;
   app.listen("0.0.0.0", *port, LIBUS_LISTEN_EXCLUSIVE_PORT,

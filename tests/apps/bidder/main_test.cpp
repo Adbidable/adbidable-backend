@@ -35,7 +35,7 @@ TEST(BidderMainTest, RejectsInvalidPort) {
   EXPECT_NE(server.errors().find("BIDDER_PORT"), std::string::npos);
 }
 
-class BidderHttpTest : public testing::Test {
+class BidderHttpTest : public testing::TestWithParam<std::string_view> {
 protected:
   const std::uint16_t port = available_port();
   ServerProcess server{APP_EXECUTABLE, std::to_string(port)};
@@ -50,8 +50,10 @@ protected:
 
   json::Value post(std::string body, status expected = status::ok,
                    std::string_view hash = "test-hash", bool chunked = false) {
-    const auto response = client.post(
-      "/ortb/bid/" + std::string(hash) + "/request", std::move(body), chunked);
+    constexpr std::string_view parameter = ":hash";
+    std::string path{GetParam()};
+    path.replace(path.find(parameter), parameter.size(), hash);
+    const auto response = client.post(path, std::move(body), chunked);
     EXPECT_EQ(response.result(), expected);
     EXPECT_EQ(response.reason(), boost::beast::http::obsolete_reason(expected));
     EXPECT_EQ(response["Content-Type"], "application/json");
@@ -60,19 +62,7 @@ protected:
   }
 };
 
-TEST_F(BidderHttpTest, BidAndAuctionRoutesReturnNoContent) {
-  for (const auto* path :
-       {"/ortb/bid/test-hash", "/ortb/auction/test-hash",
-        "/ortb2/bid/test-hash", "/ortb2/auction/test-hash"}) {
-    SCOPED_TRACE(path);
-    const auto response = client.post(path);
-    EXPECT_EQ(response.result_int(), 204);
-    EXPECT_EQ(response.reason(), "No Content");
-    EXPECT_TRUE(response.body().empty());
-  }
-}
-
-TEST_F(BidderHttpTest, ValidatesRegularAndChunkedRequestsAndEchoesRouteHash) {
+TEST_P(BidderHttpTest, ValidatesRegularAndChunkedRequestsAndEchoesRouteHash) {
   const auto payload = R"({
     "id":"auction-1","imp":[{"id":"slot-1","banner":{"w":300,"h":250}}],
     "site":{"domain":"example.com"},"test":0,"ext":{"custom":{"enabled":true}},
@@ -90,7 +80,7 @@ TEST_F(BidderHttpTest, ValidatesRegularAndChunkedRequestsAndEchoesRouteHash) {
   EXPECT_EQ(post(payload, status::ok, "other-hash"), expected);
 }
 
-TEST_F(BidderHttpTest, UsesLastDuplicateKeyInNestedObjects) {
+TEST_P(BidderHttpTest, UsesLastDuplicateKeyInNestedObjects) {
   EXPECT_EQ(
     post(
       R"({"id":"old","id":"new","imp":[{"id":"slot","ext":{"x":1,"x":2}}]})"),
@@ -99,7 +89,7 @@ TEST_F(BidderHttpTest, UsesLastDuplicateKeyInNestedObjects) {
       .value());
 }
 
-TEST_F(BidderHttpTest, ReturnsFieldPathAndMessageForInvalidRequests) {
+TEST_P(BidderHttpTest, ReturnsFieldPathAndMessageForInvalidRequests) {
   struct InvalidRequest {
     const char* body;
     const char* path;
@@ -121,7 +111,7 @@ TEST_F(BidderHttpTest, ReturnsFieldPathAndMessageForInvalidRequests) {
   }
 }
 
-TEST_F(BidderHttpTest, AcceptsExactlyOneMiBAndRejectsOneExtraByte) {
+TEST_P(BidderHttpTest, AcceptsExactlyOneMiBAndRejectsOneExtraByte) {
   std::string payload = R"({"id":"auction","imp":[{"id":"slot"}]})";
   const json::Value expected = {
     {"hash", "test-hash"},
@@ -132,5 +122,12 @@ TEST_F(BidderHttpTest, AcceptsExactlyOneMiBAndRejectsOneExtraByte) {
   const auto error = post(payload + " ", status::payload_too_large);
   EXPECT_FALSE(error.at("message").as_string().empty());
 }
+
+INSTANTIATE_TEST_SUITE_P(BidRoutes, BidderHttpTest,
+                         testing::Values("/ortb/bid/:hash/request",
+                                         "/ortb/bid/:hash",
+                                         "/ortb/auction/:hash",
+                                         "/ortb2/bid/:hash",
+                                         "/ortb2/auction/:hash"));
 
 } // namespace adbidable::tests

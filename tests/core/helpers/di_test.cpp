@@ -23,7 +23,13 @@ struct Consumer {
   explicit Consumer(std::unique_ptr<Source> source)
       : source(std::move(source)) {}
 
+  int handle(int increment) {
+    offset += increment;
+    return source->value() + offset;
+  }
+
   std::unique_ptr<Source> source;
+  int offset = 0;
 };
 
 TEST(DiTest, ConstructsConcreteTypesWithoutBindings) {
@@ -36,6 +42,22 @@ TEST(DiTest, InjectsTheBoundImplementationIntoAConstructor) {
   const auto consumer = injector.create<Consumer>();
   ASSERT_NE(consumer.source, nullptr);
   EXPECT_EQ(consumer.source->value(), 42);
+}
+
+TEST(DiTest, CallbackCopiesShareOneHandlerAfterInjectorDestruction) {
+  const auto callback =
+    make_callback<Consumer>(make_injector(bind<Source, FixedSource>()));
+  const auto copy = callback;
+  EXPECT_EQ(callback(1), 43);
+  EXPECT_EQ(copy(2), 45);
+}
+
+TEST(DiTest, SeparateRegistrationsHaveIndependentHandlers) {
+  const auto injector = make_injector(bind<Source, FixedSource>());
+  const auto first = make_callback<Consumer>(injector);
+  const auto second = make_callback<Consumer>(injector);
+  EXPECT_EQ(first(1), 43);
+  EXPECT_EQ(second(1), 43);
 }
 
 } // namespace

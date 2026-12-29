@@ -6,6 +6,7 @@
 
 #include "apps/management/handlers/UsersHandler.hpp"
 #include "core/helpers/json.hpp"
+#include "mocks/http/MockRequest.hpp"
 #include "mocks/http/MockResponse.hpp"
 #include "mocks/repositories/MockUsersRepository.hpp"
 
@@ -24,8 +25,9 @@ TEST(UsersHandlerTest, ReturnsUserFieldsAndEscapesNames) {
     .WillOnce(testing::Return(std::vector<User>{user}));
   const UsersHandler handler{
     core::services::UsersService{std::move(repository)}};
+  tests::mocks::MockRequest request;
   tests::mocks::MockResponse response;
-  handler.respond(&response);
+  handler.handle(&response, &request);
 
   EXPECT_EQ(response.responses, 1);
   EXPECT_EQ(response.status, "200 OK");
@@ -48,8 +50,9 @@ TEST(UsersHandlerTest, ReturnsAnEmptyArrayForNoUsers) {
     .WillOnce(testing::Return(std::vector<User>{}));
   const UsersHandler handler{
     core::services::UsersService{std::move(repository)}};
+  tests::mocks::MockRequest request;
   tests::mocks::MockResponse response;
-  handler.respond(&response);
+  handler.handle(&response, &request);
   EXPECT_EQ(response.status, "200 OK");
   EXPECT_EQ(response.body, "[]");
 }

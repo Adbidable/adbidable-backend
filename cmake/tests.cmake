@@ -60,7 +60,7 @@ target_link_libraries(adbidable_test_support PUBLIC GTest::gtest adbidable::core
 foreach(app IN ITEMS management bidder)
     set(target adbidable_${app}_tests)
     add_mirrored_tests(${target} apps/${app}
-        GTest::gmock_main adbidable_${app}_routes adbidable_test_support)
+        GTest::gmock_main adbidable_${app}_routes adbidable_test_support adbidable::core::di)
     target_compile_definitions(${target} PRIVATE APP_EXECUTABLE="$<TARGET_FILE:adbidable_${app}>")
     add_dependencies(${target} adbidable_${app})
     gtest_discover_tests(${target} PROPERTIES LABELS ${app}

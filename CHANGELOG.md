@@ -2,6 +2,40 @@
 
 ## Unreleased
 
+## 0.1.27 (2026-12-29)
+
+### Changed
+
+- Moved route registration, DI configuration, handler methods and `UsersService`
+  into `.cpp` files. Application headers now contain declarations only.
+- Added HTTP adapters so uWebSockets and C++ mocks use the same handler
+  signatures. During chunked uploads, the bidder writes through the response
+  supplied with the current chunk.
+  [Task 00027](docs/00027_application_implementations.md)
+
+## 0.1.26 (2026-12-29)
+
+### Changed
+
+- **Breaking change** for POST requests to `/ortb/bid/:hash`,
+  `/ortb/auction/:hash`, `/ortb2/bid/:hash` and `/ortb2/auction/:hash`.
+  These paths previously returned HTTP 204. They now use the same
+  `BidRequestHandler` as `/ortb/bid/:hash/request`. Valid requests return
+  HTTP 200 with the route hash and validated OpenRTB body as JSON. Invalid
+  requests return HTTP 400 and bodies larger than 1 MiB return HTTP 413.
+- Both apps construct handlers through DI. Each handler has a single
+  `handle(response, request)` method.
+  [Task 00026](docs/00026_injected_route_handlers.md)
+
+## 0.1.25 (2026-12-29)
+
+### Changed
+
+- Bidder and management now use `register_routes(app)`. Each application
+  creates its service-backed callbacks through dependency injection during
+  registration. HTTP paths and responses are unchanged.
+  [Task 00025](docs/00025_route_callbacks.md)
+
 ## 0.1.24 (2026-12-29)
 
 ### Removed

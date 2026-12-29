@@ -62,8 +62,6 @@ BIDDER_PORT=8082 make run_bidder
 Use different ports to run the applications simultaneously. Management binds
 to `0.0.0.0` and exits with an error if its port is already in use. Both apps
 accept ports from 1 to 65535 and expose `GET /health` with JSON status `ok`.
-Bidder accepts `POST` on `/ortb/bid/:hash`, `/ortb/auction/:hash`,
-`/ortb2/bid/:hash`, and `/ortb2/auction/:hash` (dummy HTTP 204 responses).
 
 ## Management users
 
@@ -77,8 +75,20 @@ curl http://localhost:8081/api/v1/users
 users. Each entry contains `id`, `email`, `first_name`, `last_name`, `role`,
 `active` and `deleted`. The endpoint has no authentication or database.
 
+## Route handlers
+
+Both applications call `register_routes(app)` at startup. The five bidder
+POST paths share one `BidRequestHandler`. Each handler class has a single
+`handle(response, request)` method. The app injector constructs every handler.
+Handlers receive services through their constructors. Each handler header
+declares the class and its matching `.cpp` file implements the methods.
+
+The HTTP interfaces in `src/core/http/` support uWebSockets and the test mocks.
+Request and response pointers are valid only during the callback that supplies
+them. Copy request parameters needed later and use the response passed to
+each body chunk callback.
+
 Services live in `src/core/services/` and repositories in `src/core/repositories/`.
-Each application constructs its handlers with dependencies once at startup.
 Management's `dependencies.cpp` uses the DI helper to bind `UsersRepository` to
 `DummyUsersRepository`. The `UsersHandler` calls `UsersService::list()` and
 serializes the returned users. The bidder injects `BidRequestService` into
@@ -97,15 +107,15 @@ auto document = json::parse(R"({"status":"ok"})");
 auto text = document.transform(json::serialize);
 ```
 
-Use `core/helpers/di.hpp` in each application's `dependencies.cpp`.
-The helper exposes the Boost.DI injector factory and a two-type binding.
+Each application's `dependencies.cpp` uses `core/helpers/di.hpp` to build
+callbacks in `make_handlers()`. Each call to `di::make_callback` creates a
+handler. Copies of the callback share that handler after the injector goes
+out of scope. Register these callbacks in `routing.cpp`.
 
 ```cpp
-namespace di = adbidable::core::helpers::di;
-
-const auto injector =
-  di::make_injector(di::bind<UsersRepository, DummyUsersRepository>());
-return injector.create<UsersHandler>();
+const auto handlers = make_handlers();
+router.get("/health", handlers.health_handler);
+router.get("/api/v1/users", handlers.users_handler);
 ```
 
 ## OpenRTB models
@@ -116,8 +126,13 @@ The `adbidable::ortb` library parses documents with the core JSON helper and use
 Boost.PFR to map aggregate member names directly to JSON keys. When a key
 appears more than once, the last value wins before OpenRTB validation.
 
-For testing BidRequest parsing, send a JSON request to
-`POST /ortb/bid/:hash/request`:
+The bidder accepts an OpenRTB BidRequest as JSON on any of these POST paths.
+
+- `/ortb/bid/:hash/request`
+- `/ortb/bid/:hash`
+- `/ortb/auction/:hash`
+- `/ortb2/bid/:hash`
+- `/ortb2/auction/:hash`
 
 ```sh
 curl -X POST http://localhost:8080/ortb/bid/test-hash/request \
@@ -125,15 +140,15 @@ curl -X POST http://localhost:8080/ortb/bid/test-hash/request \
   -d '{"id":"auction-1","imp":[{"id":"slot-1"}]}'
 ```
 
-The HTTP 200 response contains the route hash and the re-serialized BidRequest:
+The HTTP 200 response contains the route hash and the re-serialized BidRequest.
 
 ```json
 {"hash":"test-hash","body":{"id":"auction-1","imp":[{"id":"slot-1"}]}}
 ```
 
 Invalid requests return HTTP 400 with `path` and `message`. Bodies larger than
-1 MiB return HTTP 413. This endpoint is intended for testing only; it does not
-run an auction and the existing bid routes still return HTTP 204.
+1 MiB return HTTP 413. All five routes validate and echo requests for testing.
+They do not run auctions.
 
 ```cpp
 #include "ortb/json.hpp"
@@ -166,8 +181,8 @@ make test
 
 CMake fetches GoogleTest and GoogleMock. Each source basename has a matching
 C++ test in the same relative directory under `tests/`. For example,
-`src/apps/bidder/handlers/BidHandler.cpp` and its header share
-`tests/apps/bidder/handlers/BidHandler_test.cpp`. CMake checks matching paths
+`src/apps/management/handlers/UsersHandler.cpp` and its header share
+`tests/apps/management/handlers/UsersHandler_test.cpp`. CMake checks matching paths
 and capitalization when tests are enabled.
 
 - `tests/mocks/` provides routers and HTTP request and response doubles.
@@ -209,18 +224,18 @@ Formatting rules are defined in `.clang-format`.
 
 The [task documents](docs/) use five-digit numbers. Starting with version
 `0.1.15`, the patch number is the highest task number without leading zeros.
-For example, task `00024` corresponds to version `0.1.24`.
+For example, task `00027` corresponds to version `0.1.27`.
 
 | Topic | Tasks |
 | --- | --- |
 | Build and release | [00001 CMake modules](docs/00001_cmake_consolidation.md) · [00008 Run and release targets](docs/00008_app_build_optimization.md) · [00015 Versioning](docs/00015_task_based_versioning.md) |
 | Development and tests | [00002 Original watch commands](docs/00002_watch_tasks.md) · [00016 Mirrored C++ tests](docs/00016_mirror_test_structure.md) · [00023 Remove watch mode](docs/00023_remove_watch_mode.md) · [00024 Remove Python Makefile tests](docs/00024_remove_makefile_tests.md) |
-| Application servers | [00003 Ports](docs/00003_app_ports.md) · [00018 Management on uWebSockets](docs/00018_management_uwebsockets.md) · [00019 HTTP dependencies](docs/00019_http_dependencies.md) |
+| Application servers | [00003 Ports](docs/00003_app_ports.md) · [00018 Management on uWebSockets](docs/00018_management_uwebsockets.md) · [00019 HTTP dependencies](docs/00019_http_dependencies.md) · [00027 Application implementations](docs/00027_application_implementations.md) |
 | OpenRTB | [00004 Models](docs/00004_openrtb_structures.md) · [00005 Bid request endpoint](docs/00005_bid_request_handler.md) · [00009 JSON conversion](docs/00009_simplify_ortb_json.md) |
 | JSON documents | [00006 Serialization](docs/00006_json_document_serialization.md) · [00007 Value type](docs/00007_json_value_alias.md) |
 | C++ formatting | [00010 Continuation indentation](docs/00010_continuation_indentation.md) · [00011 JSON initializers](docs/00011_json_initializer_formatting.md) · [00017 Template declarations](docs/00017_template_declaration_formatting.md) |
-| HTTP handlers | [00012 Status codes](docs/00012_http_status_codes.md) · [00013 Callback signature](docs/00013_shared_http_handler.md) · [00014 Core HTTP target](docs/00014_core_http_cmake.md) · [00020 Health response pointers](docs/00020_health_response_pointers.md) |
-| Services and helpers | [00021 Dependency injection and users](docs/00021_application_dependency_injection.md) · [00022 JSON and DI helpers](docs/00022_json_di_helpers.md) |
+| HTTP handlers | [00012 Status codes](docs/00012_http_status_codes.md) · [00013 Callback signature](docs/00013_shared_http_handler.md) · [00014 Core HTTP target](docs/00014_core_http_cmake.md) · [00020 Health response pointers](docs/00020_health_response_pointers.md) · [00026 Injected route handlers](docs/00026_injected_route_handlers.md) |
+| Services and helpers | [00021 Dependency injection and users](docs/00021_application_dependency_injection.md) · [00022 JSON and DI helpers](docs/00022_json_di_helpers.md) · [00025 Route callbacks](docs/00025_route_callbacks.md) |
 
 ## License
 

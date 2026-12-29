@@ -55,7 +55,7 @@ target_link_libraries(adbidable_core_structs PRIVATE adbidable::core::helpers)
 
 add_library(adbidable_core_users
     src/core/repositories/DummyUsersRepository.cpp
-    src/core/services/UsersService.hpp
+    src/core/services/UsersService.cpp
 )
 add_library(adbidable::core::users ALIAS adbidable_core_users)
 target_link_libraries(adbidable_core_users PUBLIC adbidable::core::structs)
@@ -67,6 +67,7 @@ target_link_libraries(adbidable_core_bid_requests PRIVATE adbidable::ortb adbida
 
 add_library(adbidable_core_http
     src/core/http/http_handler.cpp
+    src/core/http/router.cpp
     src/core/http/status_codes.cpp
 )
 add_library(adbidable::core::http ALIAS adbidable_core_http)

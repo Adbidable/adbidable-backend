@@ -1,26 +1,26 @@
 #pragma once
 
-#include <functional>
 #include <string_view>
 
 #include <gmock/gmock.h>
 
-#include "core/http/http_handler.hpp"
+#include "core/helpers/di.hpp"
+#include "core/http/router.hpp"
 
 namespace adbidable::tests::mocks {
 
-class MockRouter {
+class MockRouter : public core::http::Router {
 public:
-  using Callback = std::function<core::http::HttpHandler>;
+  using Callback = core::http::Callback;
 
-  MOCK_METHOD(void, get, (std::string_view, Callback));
-  MOCK_METHOD(void, post, (std::string_view, Callback));
+  MOCK_METHOD(void, get, (std::string_view, Callback), (override));
+  MOCK_METHOD(void, post, (std::string_view, Callback), (override));
 };
 
-inline auto calls(core::http::HttpHandler* expected) {
-  return testing::Truly([expected](const MockRouter::Callback& callback) {
-    const auto target = callback.target<core::http::HttpHandler*>();
-    return target && *target == expected;
+template <typename Handler>
+auto calls() {
+  return testing::Truly([](const MockRouter::Callback& callback) {
+    return callback.target<core::helpers::di::Callback<Handler>>() != nullptr;
   });
 }
 
