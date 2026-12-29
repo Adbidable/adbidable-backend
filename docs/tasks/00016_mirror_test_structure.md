@@ -44,5 +44,5 @@ for the watcher and Makefile remain separate.
 | `tests/build/cpp_standard_test.cpp`, `cmake/core.cmake` | Move the compiler check from the test root and update its paths. |
 | `cmake/apps_bidder.cmake`, `cmake/apps_management.cmake`, `cmake/tests.cmake`, `Makefile` | Build reusable routes, validate test paths, discover tests and wire scoped checks. |
 | `scripts/watch.py`, `tests/watch/test_watcher.py` | Watch mirrored tests, mocks and support files and verify affected scopes. |
-| `AGENTS.md`, `README.md`, `docs/00016_mirror_test_structure.md` | Document the convention and test commands. |
+| `AGENTS.md`, `README.md`, `docs/tasks/00016_mirror_test_structure.md` | Document the convention and test commands. |
 | `CMakeLists.txt`, `CHANGELOG.md` | Record version 0.1.16. |

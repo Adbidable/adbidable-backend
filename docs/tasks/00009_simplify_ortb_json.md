@@ -40,5 +40,5 @@ while preserving OpenRTB validation and error paths.
 | `src/ortb/json/validation.cpp` | Use the result alias for conditional rules. |
 | `tests/ortb/structs/json_test.cpp` | Cover duplicate keys, overflow and composition with optional values. |
 | `tests/apps/bidder_routes_test.py` | Verify final values and HTTP 400 responses. |
-| `README.md`, `docs/00004_openrtb_structures.md` | Explain the API and flag the superseded duplicate policy. |
-| `docs/00009_simplify_ortb_json.md` | Record the design and verification approach. |
+| `README.md`, `docs/tasks/00004_openrtb_structures.md` | Explain the API and flag the superseded duplicate policy. |
+| `docs/tasks/00009_simplify_ortb_json.md` | Record the design and verification approach. |

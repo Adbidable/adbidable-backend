@@ -22,4 +22,4 @@ Unit tests pass the address of a local mock. The existing HTTP tests check
 | `src/apps/{bidder,management}/handlers/HealthHandler.hpp` | Accept a pointer and use arrow syntax throughout the chain. |
 | `tests/apps/{bidder,management}/handlers/HealthHandler_test.cpp` | Pass mock pointers and check the response status, headers and body. |
 | `CMakeLists.txt`, `CHANGELOG.md` | Record version 0.1.20. |
-| `docs/00020_health_response_pointers.md` | Document the change. |
+| `docs/tasks/00020_health_response_pointers.md` | Document the change. |

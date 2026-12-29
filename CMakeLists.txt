@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 4.2)
-project(adbidable VERSION 0.1.27 LANGUAGES C CXX)
+project(adbidable VERSION 0.1.28 LANGUAGES C CXX)
 
 include(cmake/core.cmake)
 include(cmake/ortb.cmake)

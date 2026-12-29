@@ -35,4 +35,4 @@ tests check live responses.
 | `src/apps/bidder/handlers/BidHandler.hpp`, `src/apps/bidder/handlers/BidRequestHandler.hpp`, `src/apps/bidder/handlers/HealthHandler.hpp` | Alias the core HTTP namespace and simplify handler declarations. |
 | `src/apps/bidder/handlers/BidHandler.cpp`, `src/apps/bidder/handlers/BidRequestHandler.cpp` | Refer to status constants through the alias. |
 | `tests/core/http/http_handler_test.cpp` | Compile, link and register handlers as a consumer. |
-| `docs/00014_core_http_cmake.md` | Document the updated target dependencies and alias. |
+| `docs/tasks/00014_core_http_cmake.md` | Document the updated target dependencies and alias. |

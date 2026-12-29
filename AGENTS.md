@@ -27,8 +27,8 @@
 
 ## 4. Task Documentation
 
-- Document each task in `docs/$NNNNN_$FEATURE_SLUG.md`.
-- Use the next available sequential five-digit number and a descriptive lowercase snake_case feature slug (for example, `docs/00001_user_management.md`). Do not reuse existing task numbers.
+- Document each task in `docs/tasks/$NNNNN_$FEATURE_SLUG.md`.
+- Use the next available sequential five-digit number and a descriptive lowercase snake_case feature slug (for example, `docs/tasks/00001_user_management.md`). Do not reuse existing task numbers.
 - Include these sections in every task document:
   - **Name** — the task or feature name.
   - **Description** — the requirements and purpose.
@@ -38,7 +38,7 @@
 
 ### Versioning
 
-- Use `0.1.$LATEST_TASK_NUMBER` for the project version. Take the highest numeric task prefix in `docs/` and omit leading zeros. For example, task `00015` gives `0.1.15`.
+- Use `0.1.$LATEST_TASK_NUMBER` for the project version. Take the highest numeric task prefix in `docs/tasks/` and omit leading zeros. For example, task `00015` gives `0.1.15`.
 - When updating the version, use the same value in `CMakeLists.txt` and `CHANGELOG.md`.
 
 ## 5. Testing

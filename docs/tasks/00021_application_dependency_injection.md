@@ -47,5 +47,5 @@ HTTP status mapping, body size limit and asynchronous request callbacks.
 | `tests/apps/management/{handlers/UsersHandler,main}_test.cpp`, `tests/apps/bidder/handlers/BidRequestHandler_test.cpp` | Check injection, empty results, JSON fields and repeated live requests. |
 | `tests/mocks/http/MockRouter.hpp`, `tests/mocks/repositories/MockUsersRepository.hpp`, `tests/support/HttpClient.{hpp,cpp}` | Support bound callbacks, mock user listings and HTTP GET requests. |
 | `scripts/watch.py`, `tests/watch/test_watcher.py` | Watch core services, repositories and their tests in the relevant app scopes. |
-| `AGENTS.md`, `docs/*.md` | Record core namespaces, use five-digit task numbers, rename earlier documents and update links. |
+| `AGENTS.md`, `docs/tasks/*.md` | Record core namespaces, use five-digit task numbers, rename earlier documents and update links. |
 | `README.md`, `CHANGELOG.md`, `CMakeLists.txt` | Document the endpoint and record version 0.1.21. |

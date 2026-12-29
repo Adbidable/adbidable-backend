@@ -23,4 +23,4 @@ namespace references when constructing and serializing JSON responses.
 | `src/ortb/json/document.cpp` | Use the alias in document conversion functions. |
 | `src/apps/bidder/handlers/BidRequestHandler.cpp` | Remove direct Boost.JSON usage. |
 | `tests/ortb/structs/json_test.cpp` | Exercise the alias with typed and generic JSON conversions. |
-| `docs/00007_json_value_alias.md` | Document the change. |
+| `docs/tasks/00007_json_value_alias.md` | Document the change. |

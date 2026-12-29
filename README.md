@@ -222,20 +222,20 @@ Formatting rules are defined in `.clang-format`.
 
 ## Task index
 
-The [task documents](docs/) use five-digit numbers. Starting with version
+The [task documents](docs/tasks/) use five-digit numbers. Starting with version
 `0.1.15`, the patch number is the highest task number without leading zeros.
-For example, task `00027` corresponds to version `0.1.27`.
+For example, task `00028` corresponds to version `0.1.28`.
 
 | Topic | Tasks |
 | --- | --- |
-| Build and release | [00001 CMake modules](docs/00001_cmake_consolidation.md) · [00008 Run and release targets](docs/00008_app_build_optimization.md) · [00015 Versioning](docs/00015_task_based_versioning.md) |
-| Development and tests | [00002 Original watch commands](docs/00002_watch_tasks.md) · [00016 Mirrored C++ tests](docs/00016_mirror_test_structure.md) · [00023 Remove watch mode](docs/00023_remove_watch_mode.md) · [00024 Remove Python Makefile tests](docs/00024_remove_makefile_tests.md) |
-| Application servers | [00003 Ports](docs/00003_app_ports.md) · [00018 Management on uWebSockets](docs/00018_management_uwebsockets.md) · [00019 HTTP dependencies](docs/00019_http_dependencies.md) · [00027 Application implementations](docs/00027_application_implementations.md) |
-| OpenRTB | [00004 Models](docs/00004_openrtb_structures.md) · [00005 Bid request endpoint](docs/00005_bid_request_handler.md) · [00009 JSON conversion](docs/00009_simplify_ortb_json.md) |
-| JSON documents | [00006 Serialization](docs/00006_json_document_serialization.md) · [00007 Value type](docs/00007_json_value_alias.md) |
-| C++ formatting | [00010 Continuation indentation](docs/00010_continuation_indentation.md) · [00011 JSON initializers](docs/00011_json_initializer_formatting.md) · [00017 Template declarations](docs/00017_template_declaration_formatting.md) |
-| HTTP handlers | [00012 Status codes](docs/00012_http_status_codes.md) · [00013 Callback signature](docs/00013_shared_http_handler.md) · [00014 Core HTTP target](docs/00014_core_http_cmake.md) · [00020 Health response pointers](docs/00020_health_response_pointers.md) · [00026 Injected route handlers](docs/00026_injected_route_handlers.md) |
-| Services and helpers | [00021 Dependency injection and users](docs/00021_application_dependency_injection.md) · [00022 JSON and DI helpers](docs/00022_json_di_helpers.md) · [00025 Route callbacks](docs/00025_route_callbacks.md) |
+| Build and release | [00001 CMake modules](docs/tasks/00001_cmake_consolidation.md) · [00008 Run and release targets](docs/tasks/00008_app_build_optimization.md) · [00015 Versioning](docs/tasks/00015_task_based_versioning.md) |
+| Development and tests | [00002 Original watch commands](docs/tasks/00002_watch_tasks.md) · [00016 Mirrored C++ tests](docs/tasks/00016_mirror_test_structure.md) · [00023 Remove watch mode](docs/tasks/00023_remove_watch_mode.md) · [00024 Remove Python Makefile tests](docs/tasks/00024_remove_makefile_tests.md) · [00028 Task directory](docs/tasks/00028_task_directory.md) |
+| Application servers | [00003 Ports](docs/tasks/00003_app_ports.md) · [00018 Management on uWebSockets](docs/tasks/00018_management_uwebsockets.md) · [00019 HTTP dependencies](docs/tasks/00019_http_dependencies.md) · [00027 Application implementations](docs/tasks/00027_application_implementations.md) |
+| OpenRTB | [00004 Models](docs/tasks/00004_openrtb_structures.md) · [00005 Bid request endpoint](docs/tasks/00005_bid_request_handler.md) · [00009 JSON conversion](docs/tasks/00009_simplify_ortb_json.md) |
+| JSON documents | [00006 Serialization](docs/tasks/00006_json_document_serialization.md) · [00007 Value type](docs/tasks/00007_json_value_alias.md) |
+| C++ formatting | [00010 Continuation indentation](docs/tasks/00010_continuation_indentation.md) · [00011 JSON initializers](docs/tasks/00011_json_initializer_formatting.md) · [00017 Template declarations](docs/tasks/00017_template_declaration_formatting.md) |
+| HTTP handlers | [00012 Status codes](docs/tasks/00012_http_status_codes.md) · [00013 Callback signature](docs/tasks/00013_shared_http_handler.md) · [00014 Core HTTP target](docs/tasks/00014_core_http_cmake.md) · [00020 Health response pointers](docs/tasks/00020_health_response_pointers.md) · [00026 Injected route handlers](docs/tasks/00026_injected_route_handlers.md) |
+| Services and helpers | [00021 Dependency injection and users](docs/tasks/00021_application_dependency_injection.md) · [00022 JSON and DI helpers](docs/tasks/00022_json_di_helpers.md) · [00025 Route callbacks](docs/tasks/00025_route_callbacks.md) |
 
 ## License
 

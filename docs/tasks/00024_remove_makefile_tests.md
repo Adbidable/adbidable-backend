@@ -23,4 +23,4 @@ its pinned CMake version.
 | `cmake/tests.cmake` | Remove the required interpreter lookup and the Makefile test. |
 | `README.md` | Update local requirements, test guidance and the task index. |
 | `CMakeLists.txt`, `CHANGELOG.md` | Record version 0.1.24. |
-| `docs/00024_remove_makefile_tests.md` | Document the change in test coverage. |
+| `docs/tasks/00024_remove_makefile_tests.md` | Document the change in test coverage. |

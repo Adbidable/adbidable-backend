@@ -21,4 +21,4 @@ the full test and formatting targets before pushing the signed commits.
 | `AGENTS.md` | Define the task-based versioning rule. |
 | `CMakeLists.txt` | Set the project version to 0.1.15. |
 | `CHANGELOG.md` | Record 0.1.15 and summarize the preceding 0.0.1 baseline. |
-| `docs/00015_task_based_versioning.md` | Document the version decision. |
+| `docs/tasks/00015_task_based_versioning.md` | Document the version decision. |

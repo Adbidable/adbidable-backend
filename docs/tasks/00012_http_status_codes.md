@@ -29,4 +29,4 @@ bidder's existing `413 Payload Too Large` reason phrase for compatibility.
 | `tests/core/http/status_codes_test.cpp` | Check status text across all five classes. |
 | `tests/apps/bidder_routes_test.py` | Verify reason phrases on live HTTP responses. |
 | `scripts/watch.py`, `tests/watch/test_watcher.py` | Include HTTP sources and tests in bidder watch coverage. |
-| `docs/00012_http_status_codes.md` | Document the change. |
+| `docs/tasks/00012_http_status_codes.md` | Document the change. |

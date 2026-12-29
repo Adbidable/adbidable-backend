@@ -19,4 +19,4 @@ current clang-format settings, including for single-field objects.
 | `AGENTS.md` | Document the JSON formatting rule. |
 | `src/apps/bidder/handlers/BidRequestHandler.cpp` | Reformat four response objects. |
 | `tests/ortb/structs/json_test.cpp` | Reformat the serialization test object. |
-| `docs/00011_json_initializer_formatting.md` | Record the formatting decision. |
+| `docs/tasks/00011_json_initializer_formatting.md` | Record the formatting decision. |

@@ -27,4 +27,4 @@ Boost for OpenRTB and HTTP tests, and GoogleTest and GoogleMock for tests.
 | `.github/workflows/ci.yml` | Drop the zlib development package. |
 | `README.md` | Update build requirements. |
 | `CMakeLists.txt`, `CHANGELOG.md` | Record version 0.1.19. |
-| `docs/00019_http_dependencies.md` | Document the dependency review. |
+| `docs/tasks/00019_http_dependencies.md` | Document the dependency review. |

@@ -30,4 +30,4 @@ The response contains the route hash and the parsed request body.
 | `tests/apps/bidder_routes_test.py` | Test successful round trips, errors, body limits, and existing routes. |
 | `tests/ortb/structs/json_test.cpp` | Verify that nested unknown fields are omitted during re-encoding. |
 | `README.md` | Describe the endpoint and show a sample request and response. |
-| `docs/00005_bid_request_handler.md` | Document the feature. |
+| `docs/tasks/00005_bid_request_handler.md` | Document the feature. |

@@ -39,4 +39,4 @@ coverage.
 | `src/apps/management/CMakeLists.txt` | Removed after migrating the management build configuration. |
 | `src/apps/bidder/CMakeLists.txt` | Removed after migrating the bidder build configuration. |
 | `tests/CMakeLists.txt` | Removed after migrating the test configuration. |
-| `docs/00001_cmake_consolidation.md` | Documents the complete CMake consolidation. |
+| `docs/tasks/00001_cmake_consolidation.md` | Documents the complete CMake consolidation. |

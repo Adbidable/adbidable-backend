@@ -42,5 +42,5 @@ of the response pointer and the route hash.
 | `tests/ortb/json_test.cpp`, `tests/ortb/json/{document,encode,decode}_test.cpp` | Move the former document tests to the facade suite and use shared types. |
 | `tests/core/services/BidRequestService_test.cpp`, `tests/support/{HttpClient.cpp,ortb/json.hpp}` | Use the shared parser for service, HTTP and round-trip checks. |
 | `tests/apps/{bidder,management}/{main,dependencies}_test.cpp`, `tests/apps/bidder/handlers/{BidHandler,BidRequestHandler}_test.cpp`, `tests/apps/management/handlers/UsersHandler_test.cpp` | Verify application behavior with the helpers and pointer callbacks. |
-| `README.md`, `docs/00022_json_di_helpers.md` | Document the helper APIs and migration. |
+| `README.md`, `docs/tasks/00022_json_di_helpers.md` | Document the helper APIs and migration. |
 | `CMakeLists.txt`, `CHANGELOG.md` | Record version 0.1.22. |

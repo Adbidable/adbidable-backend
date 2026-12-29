@@ -32,4 +32,4 @@ and `BIDDER_PORT`, retaining 8080 if the respective variable is absent.
 | `tests/apps/server_test_support.py`, `tests/apps/port_config_test.py` | Support and integration tests for configured ports. |
 | `scripts/watch.py`, `tests/watch/test_watcher.py` | Watch shared helper sources and tests. |
 | `README.md` | Document port environment variables. |
-| `docs/00003_app_ports.md` | Documents the feature. |
+| `docs/tasks/00003_app_ports.md` | Documents the feature. |

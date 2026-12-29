@@ -24,4 +24,4 @@ CTest still uses Python for the Makefile tests.
 | `tests/build/test_makefile.py` | Check that each scoped target configures, builds and runs CTest once. |
 | `AGENTS.md`, `README.md` | Update tooling guidance and document the remaining test commands. |
 | `CMakeLists.txt`, `CHANGELOG.md` | Record version 0.1.23. |
-| `docs/00023_remove_watch_mode.md` | Document the removal. |
+| `docs/tasks/00023_remove_watch_mode.md` | Document the removal. |

@@ -27,4 +27,4 @@ separate targets for compiling optimized release binaries without launching them
 | `tests/build/test_makefile.py` | Validate the Makefile commands and directory selection. |
 | `cmake/tests.cmake` | Register the Makefile tests with CTest. |
 | `README.md` | Document the new commands and release output directory. |
-| `docs/00008_app_build_optimization.md` | Document the feature. |
+| `docs/tasks/00008_app_build_optimization.md` | Document the feature. |

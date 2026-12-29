@@ -27,4 +27,4 @@ and registers no routes. The management application keeps its Drogon callback.
 | `src/apps/bidder/handlers/BidHandler.hpp` | Use the alias for bid and auction routes. |
 | `src/apps/bidder/handlers/BidRequestHandler.hpp` | Use the alias for the request validation route. |
 | `src/apps/bidder/handlers/HealthHandler.hpp` | Use the alias for the health route. |
-| `docs/00013_shared_http_handler.md` | Document the shared callback signature. |
+| `docs/tasks/00013_shared_http_handler.md` | Document the shared callback signature. |

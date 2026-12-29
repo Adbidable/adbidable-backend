@@ -21,4 +21,4 @@ C++ sources and tests. The 80-column limit remains unchanged.
 | `src/ortb/json.hpp`, `src/ortb/json/common.hpp`, `src/ortb/json/decode.cpp`, `src/ortb/json/encode.cpp` | Format OpenRTB template declarations. |
 | `tests/support/ortb/json.hpp` | Format the shared JSON test helper. |
 | `CMakeLists.txt`, `CHANGELOG.md` | Record version 0.1.17. |
-| `docs/00017_template_declaration_formatting.md` | Document the formatting rule. |
+| `docs/tasks/00017_template_declaration_formatting.md` | Document the formatting rule. |

@@ -21,4 +21,4 @@ Clang-format still chooses where to wrap method chains.
 | `src/ortb/json/common.hpp`, `src/ortb/json/decode.cpp`, `src/ortb/json/encode.cpp` | Reformat continuations. |
 | `src/core/structs/User.cpp` | Reformat continuations. |
 | `tests/core/structs/user_test.cpp`, `tests/ortb/structs/json_test.cpp` | Apply the same formatting to tests. |
-| `docs/00010_continuation_indentation.md` | Document the formatting change. |
+| `docs/tasks/00010_continuation_indentation.md` | Document the formatting change. |

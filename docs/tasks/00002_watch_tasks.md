@@ -29,4 +29,4 @@ components when project files change, without leaving applications running.
 | `cmake/tests.cmake` | Component test labels and watcher test registration. |
 | `tests/watch/test_watcher.py` | Tests for change detection and failure recovery. |
 | `README.md` | Usage of watch commands. |
-| `docs/00002_watch_tasks.md` | Documents the feature. |
+| `docs/tasks/00002_watch_tasks.md` | Documents the feature. |

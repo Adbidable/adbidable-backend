@@ -23,4 +23,4 @@ response object returned by the bidder's BidRequest testing endpoint.
 | `src/ortb/json/document.cpp` | Expose the document serializer outside the internal namespace. |
 | `src/apps/bidder/handlers/BidRequestHandler.cpp` | Serialize all JSON responses through the wrapper. |
 | `tests/ortb/structs/json_test.cpp` | Test generic JSON document serialization. |
-| `docs/00006_json_document_serialization.md` | Document the change. |
+| `docs/tasks/00006_json_document_serialization.md` | Document the change. |

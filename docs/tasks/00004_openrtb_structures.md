@@ -52,6 +52,6 @@ codec are project implementations of the documented schema.
 | `cmake/apps_bidder.cmake`, `cmake/apps_management.cmake`, `cmake/tests.cmake` | Update dependencies and test targets. |
 | `Makefile`, `scripts/watch.py` | Keep build and watch targets consistent with the new layout. |
 | `tests/core/`, `tests/ortb/`, `tests/watch/test_watcher.py` | Relocated and expanded test coverage. |
-| `README.md`, `docs/00003_app_ports.md` | Document usage and update core path references. |
+| `README.md`, `docs/tasks/00003_app_ports.md` | Document usage and update core path references. |
 | `.github/workflows/ci.yml` | Install Boost.JSON for CI builds. |
-| `docs/00004_openrtb_structures.md` | Documents the feature. |
+| `docs/tasks/00004_openrtb_structures.md` | Documents the feature. |

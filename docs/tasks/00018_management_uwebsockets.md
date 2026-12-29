@@ -35,4 +35,4 @@ invalid input and a second management process attempting to use a busy port.
 | `tests/apps/management/main_test.cpp` | Verify a bind failure leaves the existing server healthy. |
 | `Makefile`, `scripts/watch.py`, `tests/watch/test_watcher.py` | Include shared HTTP code and tests in management checks and watch coverage. |
 | `CMakeLists.txt`, `CHANGELOG.md` | Record version 0.1.18. |
-| `docs/00018_management_uwebsockets.md` | Document the migration. |
+| `docs/tasks/00018_management_uwebsockets.md` | Document the migration. |
